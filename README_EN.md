@@ -1,0 +1,61 @@
+# autoapp-mirror
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentation available in Spanish, English and Asturian (bable).
+
+## Description
+
+Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio.
+
+## Main files
+
+- `inventory/plan-alpine.sh`
+- `inventory/plan-arch.sh`
+- `inventory/plan-debian.sh`
+- `inventory/plan-fedora.sh`
+- `inventory/plan-flatpak.sh`
+- `inventory/plan-suse.sh`
+- `mirroring/sync-bidirectional.sh`
+- `mirroring/verify-mirror.sh`
+- `scripts/autoapp.sh`
+- `scripts/build-release.sh`
+
+
+## Requirements
+
+- Git and a Bash terminal (Linux, macOS or WSL).
+- Python 3 or PowerShell depending on the script.
+- Execute permission: `chmod +x *.sh`.
+
+## Installation
+
+```bash
+git clone https://github.com/BENDER35/autoapp-mirror.git
+cd autoapp-mirror
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usage
+
+```bash
+./scripts/autoapp.sh --out ./inventory
+./scripts/autoapp.sh --check-disk
+sudo ./scripts/autoapp.sh --out ./inventory --apply --yes
+./scripts/autoapp.sh --map data/package-map.tsv --out /tmp/mi-inventario
+```
+
+Run `--help` to see the actual options.
+
+## Automatic mirror
+
+Bidirectional synchronization GitHub ↔ GitLab using GitHub Actions and GitLab CI. Tokens are stored as secrets (`GITLAB_TOKEN` on GitHub, `GH_TOKEN` on GitLab).
+
+- GitHub: `BENDER35/autoapp-mirror`
+- GitLab: `BENDER_5000/autoapp-mirror`
+
+To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`.
+
+## License
+
+See the `LICENSE` file in the repository.

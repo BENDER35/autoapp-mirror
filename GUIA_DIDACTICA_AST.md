@@ -1,0 +1,64 @@
+# Guía didáctica: autoapp-mirror
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Oxetivu
+
+Aprender a usar `inventory/plan-alpine.sh` pasu a pasu, entender cada opción y comprobar el resultáu.
+
+## Antes d’empezar
+
+Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio.
+
+## Pasu 1. Preparar l’entornu
+
+```bash
+git clone https://github.com/BENDER35/autoapp-mirror.git
+cd autoapp-mirror
+chmod +x inventory/plan-alpine.sh
+```
+
+## Pasu 2. Probar de forma segura
+
+Executa primero l’ayuda o’l modo simulación (si esiste) y llee la salida:
+
+```bash
+./inventory/plan-alpine.sh --help
+```
+
+## Pasu 3. Executar un casu real
+
+```bash
+./scripts/autoapp.sh --out ./inventory
+./scripts/autoapp.sh --check-disk
+sudo ./scripts/autoapp.sh --out ./inventory --apply --yes
+./scripts/autoapp.sh --map data/package-map.tsv --out /tmp/mi-inventario
+```
+
+## Pasu 4. Comprobar
+
+- Mira los ficheros xeneraos y la salida de terminal.
+- Usa `git status` pa confirmar que nun hai cambeos inesperaos.
+- Si da fallu, vuelve executar con `--help` y revisa los requisitos.
+
+## Exercicios
+
+1. Executa el script con cada opción principal y anota les diferencies.
+2. Cambia un parámetru y esplica cómo cambia’l resultáu.
+3. Restaura l’estáu inicial con `git checkout -- .`.
+
+## Problemes habituales
+
+| Síntoma | Aición |
+|---|---|
+| `Permission denied` | `chmod +x inventory/plan-alpine.sh` |
+| Falta un módulu de Python | `python3 -m pip install <módulu>` |
+| L’espeyu nun sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosariu
+
+- **script**: ficheru con instrucciones pa automatizar una xera.
+- **espeyu**: copia idéntica del repositoriu n’otra plataforma.
+- **dry-run**: simulación que nun cambia nada.
+
+Pa más contestu: Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio..

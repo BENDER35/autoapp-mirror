@@ -1,0 +1,64 @@
+# Didactic guide: autoapp-mirror
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `inventory/plan-alpine.sh` step by step, understand each option and verify the result.
+
+## Before you start
+
+Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio.
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/autoapp-mirror.git
+cd autoapp-mirror
+chmod +x inventory/plan-alpine.sh
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./inventory/plan-alpine.sh --help
+```
+
+## Step 3. Run a real case
+
+```bash
+./scripts/autoapp.sh --out ./inventory
+./scripts/autoapp.sh --check-disk
+sudo ./scripts/autoapp.sh --out ./inventory --apply --yes
+./scripts/autoapp.sh --map data/package-map.tsv --out /tmp/mi-inventario
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x inventory/plan-alpine.sh` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio..
