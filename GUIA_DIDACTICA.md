@@ -62,3 +62,9 @@ sudo ./scripts/autoapp.sh --out ./inventory --apply --yes
 - **dry-run**: simulación que no modifica nada.
 
 Para más contexto: Inventario y reinstalación portable de aplicaciones Linux, sin depender del entorno de escritorio..
+
+## Apéndice: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaja desde la distro Ubuntu.
+2. Para sincronizar espejos desde PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta el `.ps1` correspondiente en `scripts/`.
+3. Comprueba el resultado con `git status` y con `git ls-remote` en ambas plataformas.
